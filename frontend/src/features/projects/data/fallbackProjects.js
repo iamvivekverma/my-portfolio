@@ -31,6 +31,32 @@ export const FALLBACK_PROJECTS = [
     tint: "#1f7a3d",
   },
   {
+    _id: "6a411c1431fb29ed7da0a501",
+    title: "Un BookStep — Open Tech Learning & Mentorship Platform",
+    description:
+      "A full-stack engineering learning platform featuring structured video courses, documentation-style written tutorials, AI study & mentor studio assistants, and community Q&A.",
+    fullDescription:
+      "Un BookStep (unbookstep.space) is a production-grade open tech learning platform built with Next.js 15, React 19, TypeScript, Express, MongoDB, and Redis.\n\nIt supports structured video courses alongside documentation-style written tutorials with syntax-highlighted code blocks, reading-time estimation, and live progress tracking. The platform includes two-step email OTP mentor onboarding, a dual-role Mentor & Admin Course Studio with curriculum readiness checks and review moderation workflows, community discussions, and multi-provider AI assistants (Groq, OpenRouter, Gemini) for grounded student Q&A, interactive quizzes, mentor application drafting, and Markdown syllabus planning—hardened with HttpOnly rotating JWTs, Argon2, CSRF protection, RBAC with stealth admin isolation, per-request CSP nonces, and SSR SEO/JSON-LD.",
+    technologies: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "Multi-LLM AI",
+      "JWT & RBAC",
+      "CSP & SEO",
+    ],
+    badge: "Open source",
+    liveLink: "https://unbookstep.space",
+    githubLink: "https://github.com/iamvivekverma/unbookstep",
+    order: 1,
+    tint: "#1d1d1f",
+  },
+  {
     _id: "6a0af2364f7ef71d1a7925c8",
     title: "Savrig - Modern Software & Web Solutions",
     description:
@@ -47,7 +73,7 @@ export const FALLBACK_PROJECTS = [
     badge: "Founder / Independent Venture",
     liveLink: "https://savrig.vercel.app",
     githubLink: null,
-    order: 1,
+    order: 2,
     tint: "#2563eb",
   },
   {
@@ -59,7 +85,7 @@ export const FALLBACK_PROJECTS = [
     badge: "Open source",
     liveLink: null,
     githubLink: null,
-    order: 2,
+    order: 3,
     tint: "#7c3aed",
   },
   {
@@ -78,7 +104,7 @@ export const FALLBACK_PROJECTS = [
     badge: "Open source",
     liveLink: null,
     githubLink: null,
-    order: 3,
+    order: 4,
     tint: "#0f766e",
   },
   {
@@ -93,7 +119,7 @@ export const FALLBACK_PROJECTS = [
       "0461e0a83728d2e4a71ad9f3d7c6f53de6e2e96720daba68afca107c9c4df9e9",
     liveLink: null,
     githubLink: null,
-    order: 4,
+    order: 5,
     tint: "#e04a15",
   },
   {
@@ -115,7 +141,7 @@ export const FALLBACK_PROJECTS = [
       "0461e0a83728d2e4a71ad9f3d7c6f53de6e2e96720daba68afca107c9c4df9e9",
     liveLink: null,
     githubLink: null,
-    order: 5,
+    order: 6,
     tint: "#f59e0b",
   },
   {
@@ -128,7 +154,7 @@ export const FALLBACK_PROJECTS = [
     pin: "4072",
     liveLink: null,
     githubLink: null,
-    order: 6,
+    order: 7,
     tint: "#ff2d2d",
   },
 ];

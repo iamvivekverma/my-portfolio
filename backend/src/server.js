@@ -4,12 +4,18 @@ const { loadEnv } = require('./config/env');
 loadEnv();
 
 const { connectDB } = require('./config/db');
+const { ensureFeaturedUnBookStep } = require('./lib/bootstrapFeaturedProjects');
 const { app } = require('./app');
 const PORT = process.env.PORT || 3000;
 
 async function start() {
   try {
     await connectDB();
+    try {
+      await ensureFeaturedUnBookStep();
+    } catch (seedError) {
+      console.warn('Featured project bootstrap skipped:', seedError.message);
+    }
     const server = http.createServer(app);
 
     server.listen(PORT, () => {

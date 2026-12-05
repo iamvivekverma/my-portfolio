@@ -33,6 +33,12 @@ const projectSchema = new Schema({
     default: null,
     trim: true,
   },
+  tint: {
+    type: String,
+    default: null,
+    trim: true,
+    maxlength: 16,
+  },
   pin: {
     type: String,
     default: null,

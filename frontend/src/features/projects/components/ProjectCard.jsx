@@ -8,10 +8,11 @@ import {
   useInView,
   useReducedMotion,
 } from 'framer-motion';
-import { FaArrowRight, FaChevronLeft, FaChevronRight, FaLock, FaTimes } from 'react-icons/fa';
+import { FaArrowRight, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaGithub, FaLock, FaTimes } from 'react-icons/fa';
 
 import { useProjects } from '../../../hooks/usePortfolioData';
 import { buildApiUrl } from '../../../services/api';
+import { toSafeUrl } from '../../../shared/utils/urlSafety';
 
 /*
   PROJECT SHOWCASE
@@ -104,6 +105,8 @@ function toProject(item, index) {
     kind: item.badge || 'Web project',
     blurb: hide ? LOCKED_BLURB : item.description || '',
     tech: hide ? EMPTY : toList(item.technologies),
+    liveLink: hide ? null : toSafeUrl(item.liveLink, { fallback: '', allowRelative: false }) || null,
+    githubLink: hide ? null : toSafeUrl(item.githubLink, { fallback: '', allowRelative: false }) || null,
     locked,
     tint,
     darkText: wantsDarkText(tint),
@@ -823,26 +826,53 @@ export default function ProjectCard() {
 
                         {/* Phones: controls row, then a full-width button. From sm up: button left, controls right. */}
                         <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                          <Link
-                            to={`/project/${current.id}`}
-                            state={current.locked ? { isLocked: true } : null}
-                            aria-label={
-                              current.locked
-                                ? `Unlock the case study for ${current.title}`
-                                : `See more about ${current.title}`
-                            }
-                            className="order-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:order-none sm:w-auto"
-                          >
-                            {current.locked ? (
-                              <>
-                                <FaLock aria-hidden="true" size={13} /> Unlock case study
-                              </>
-                            ) : (
-                              <>
-                                See more <FaArrowRight aria-hidden="true" size={13} />
-                              </>
-                            )}
-                          </Link>
+                          <div className="order-2 flex w-full flex-wrap items-center gap-2.5 sm:order-none sm:w-auto">
+                            <Link
+                              to={`/project/${current.id}`}
+                              state={current.locked ? { isLocked: true } : null}
+                              aria-label={
+                                current.locked
+                                  ? `Unlock the case study for ${current.title}`
+                                  : `See more about ${current.title}`
+                              }
+                              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-initial"
+                            >
+                              {current.locked ? (
+                                <>
+                                  <FaLock aria-hidden="true" size={13} /> Unlock case study
+                                </>
+                              ) : (
+                                <>
+                                  See more <FaArrowRight aria-hidden="true" size={13} />
+                                </>
+                              )}
+                            </Link>
+
+                            {!current.locked && current.liveLink ? (
+                              <a
+                                href={current.liveLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Visit live site for ${current.title}`}
+                                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-primary/15 px-5 text-[14px] font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                              >
+                                Live Site <FaExternalLinkAlt aria-hidden="true" size={12} />
+                              </a>
+                            ) : null}
+
+                            {!current.locked && current.githubLink ? (
+                              <a
+                                href={current.githubLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View GitHub repository for ${current.title}`}
+                                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-primary/15 text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                title="View GitHub"
+                              >
+                                <FaGithub aria-hidden="true" size={17} />
+                              </a>
+                            ) : null}
+                          </div>
 
                           {count > 1 ? (
                             <div className="order-1 flex items-center justify-between gap-3 sm:order-none sm:justify-end sm:gap-4">

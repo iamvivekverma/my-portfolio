@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from 'react-icons/fa';
 import ProjectUnlockGate from '../features/projects/components/ProjectUnlockGate';
+import { FALLBACK_PROJECTS } from '../features/projects/data/fallbackProjects';
 import { useProject } from '../hooks/usePortfolioData';
 import { toSafeUrl } from '../shared/utils/urlSafety';
 
@@ -75,9 +76,13 @@ function ProjectDetailContent({ projectId }) {
 
     return !location.state?.isLocked;
   });
-  const { data: project, loading, error } = useProject(projectId, accessState.accessToken, {
+  const { data: fetchedProject, loading, error } = useProject(projectId, accessState.accessToken, {
     enabled: needsDetailFetch,
   });
+  const fallbackProject = FALLBACK_PROJECTS.find(
+    (entry) => String(entry._id) === String(projectId) && !entry.pin,
+  );
+  const project = fetchedProject || fallbackProject || null;
 
   async function handleUnlock({ accessToken, expiresAt }) {
     storeAccess(projectId, accessToken, expiresAt);
@@ -92,7 +97,7 @@ function ProjectDetailContent({ projectId }) {
     return <ProjectUnlockGate projectId={projectId} onUnlock={handleUnlock} />;
   }
 
-  if (loading) {
+  if (loading && !project) {
     return (
       <div className="h-[calc(100vh-5rem)] bg-[var(--color-bg)] overflow-hidden flex items-center justify-center">
         <div className="animate-pulse text-primary font-bold">Loading project details...</div>
@@ -104,7 +109,7 @@ function ProjectDetailContent({ projectId }) {
     return <ProjectUnlockGate projectId={projectId} onUnlock={handleUnlock} />;
   }
 
-  if (error?.status === 404 || !project) {
+  if (!project) {
     return (
       <div className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center px-5">
         <div className="text-center">
@@ -117,7 +122,7 @@ function ProjectDetailContent({ projectId }) {
     );
   }
 
-  if (error) {
+  if (error && !project) {
     return (
       <div className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center px-5">
         <div className="text-center max-w-md">
@@ -205,7 +210,7 @@ function ProjectDetailContent({ projectId }) {
           >
             About This Project
           </h2>
-          <p className="text-base text-primary/70 leading-relaxed">
+          <p className="text-base text-primary/70 leading-relaxed whitespace-pre-line">
             {project.fullDescription || project.description}
           </p>
         </div>

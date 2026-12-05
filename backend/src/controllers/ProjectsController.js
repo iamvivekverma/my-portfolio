@@ -166,6 +166,20 @@ function normalizeOrder(value, fallback = 0) {
   return parsed;
 }
 
+function normalizeHexTint(value) {
+  const normalized = normalizeOptionalString(value, 'Card tint color', 16);
+
+  if (!normalized) {
+    return null;
+  }
+
+  if (!/^#[0-9a-f]{6}$/i.test(normalized)) {
+    throw createHttpError(400, 'Card tint color must be a 6-digit hex color like #1d1d1f.');
+  }
+
+  return normalized.toLowerCase();
+}
+
 function isProtectedImageSource(value) {
   return typeof value === 'string' && value.startsWith('data:');
 }
@@ -184,6 +198,7 @@ function normalizeProjectInput(payload, { existingProject = null, partial = fals
         liveLink: existingProject.liveLink || null,
         githubLink: existingProject.githubLink || null,
         badge: existingProject.badge || null,
+        tint: existingProject.tint || null,
         pin: existingProject.pin || null,
         pinFingerprint: existingProject.pinFingerprint || null,
         image: existingProject.image || null,
@@ -197,6 +212,7 @@ function normalizeProjectInput(payload, { existingProject = null, partial = fals
         liveLink: null,
         githubLink: null,
         badge: null,
+        tint: null,
         pin: null,
         pinFingerprint: null,
         image: null,
@@ -233,6 +249,10 @@ function normalizeProjectInput(payload, { existingProject = null, partial = fals
     next.badge = normalizeOptionalString(payload.badge, 'Badge', 120);
   }
 
+  if (!partial || Object.hasOwn(payload, 'tint')) {
+    next.tint = normalizeHexTint(payload.tint);
+  }
+
   if (!partial || Object.hasOwn(payload, 'pin')) {
     const normalizedPin = normalizeProjectPin(payload.pin);
     next.pin = normalizedPin ? hashProjectPin(normalizedPin) : null;
@@ -264,10 +284,14 @@ function normalizeProjectListItem(project) {
     description,
     technologies,
     badge,
+    tint,
+    liveLink,
+    githubLink,
     order,
     createdAt,
     pin,
   } = project;
+  const isLocked = Boolean(pin);
 
   return {
     _id,
@@ -275,9 +299,12 @@ function normalizeProjectListItem(project) {
     description,
     technologies,
     badge,
+    tint: tint || null,
+    liveLink: isLocked ? null : liveLink || null,
+    githubLink: isLocked ? null : githubLink || null,
     order,
     createdAt,
-    isLocked: Boolean(pin),
+    isLocked,
   };
 }
 
@@ -420,7 +447,7 @@ const getData = async (req, res) => {
       .sort({ order: 1, createdAt: 1 });
 
     if (!adminAccess.isAdmin) {
-      projectsQuery.select('_id title description technologies badge order createdAt pin');
+      projectsQuery.select('_id title description technologies badge tint liveLink githubLink order createdAt pin');
     }
 
     const projects = await projectsQuery.lean();

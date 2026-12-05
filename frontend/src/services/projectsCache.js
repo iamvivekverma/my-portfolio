@@ -1,7 +1,7 @@
 import { buildApiUrl, portfolioApi } from './api';
 import { FALLBACK_PROJECTS } from '../features/projects/data/fallbackProjects';
 
-const PROJECTS_CACHE_KEY = 'portfolio_projects_cache_v1';
+const PROJECTS_CACHE_KEY = 'portfolio_projects_cache_v2';
 const PROJECTS_CACHE_TTL_MS = 1000 * 60 * 5;
 
 let inMemoryCache = null;

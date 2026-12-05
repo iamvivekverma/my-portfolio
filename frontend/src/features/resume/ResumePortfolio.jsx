@@ -1,14 +1,15 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-const RuleThick = () => <hr style={{ border: "none", borderTop: "2px solid #111", margin: "9px 0 0" }} />;
-const RuleThin = () => <hr style={{ border: "none", borderTop: "1px solid #bbb", margin: "4px 0 8px" }} />;
+const RuleThick = () => <hr style={{ border: "none", borderTop: "2px solid #111", margin: "8px 0 0" }} />;
+const RuleThin = () => <hr style={{ border: "none", borderTop: "1px solid #bbb", margin: "3.5px 0 7px" }} />;
 
 function SectionTitle({ children }) {
   return (
     <div
       style={{
         fontFamily: "'EB Garamond', Georgia, serif",
-        fontSize: "11pt",
+        fontSize: "10.8pt",
         fontWeight: 700,
         letterSpacing: "0.18em",
         textTransform: "uppercase",
@@ -21,11 +22,19 @@ function SectionTitle({ children }) {
   );
 }
 
-function EntryHead({ org, location }) {
+function EntryHead({ org, href, location }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "8px" }}>
-      <span style={{ fontWeight: 700, fontSize: "10.5pt", color: "#0a0a0a" }}>{org}</span>
-      <span style={{ fontSize: "9.2pt", color: "#444", whiteSpace: "nowrap", flexShrink: 0 }}>{location}</span>
+      <span style={{ fontWeight: 700, fontSize: "10.3pt", color: "#0a0a0a" }}>
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" className="resume-org-link">
+            {org}
+          </a>
+        ) : (
+          org
+        )}
+      </span>
+      <span style={{ fontSize: "9pt", color: "#444", whiteSpace: "nowrap", flexShrink: 0 }}>{location}</span>
     </div>
   );
 }
@@ -88,6 +97,7 @@ const contactItems = [
 const professionalExperience = [
   {
     org: "EmberKids Chess Academy – Enterprise LMS (emberkidschess.com)",
+    href: "https://emberkidschess.com",
     location: "Client Project",
     role: "Lead Full Stack Engineer",
     date: "2026",
@@ -100,10 +110,24 @@ const professionalExperience = [
     ],
   },
   {
-    org: "Savrig - Digital Product Studio · savrig.vercel.app",
+    org: "Un BookStep – Open Tech Learning Platform (unbookstep.space)",
+    href: "https://unbookstep.space",
+    location: "Live Product · Open Source",
+    role: "Founder & Full Stack Engineer",
+    date: "2026 – Present",
+    bullets: [
+      "Engineered a full-stack engineering learning platform using <b>Next.js 15, React 19, TypeScript, Express, MongoDB, and Redis</b>, delivering structured video tracks, documentation-style written tutorials, community Q&amp;A, and persistent progress tracking.",
+      "Built multi-provider <b>AI Learning &amp; Authoring Assistants</b> (Groq, OpenRouter, Gemini with NDJSON streaming): a grounded Student Study Assistant with interactive quizzes, Admin curriculum drafts, and Mentor Studio/Application AI helpers with daily quotas and Redis rate limits.",
+      "Designed a dual-role <b>Mentor &amp; Admin Course Studio</b> featuring email OTP verified mentor onboarding, Markdown syllabus &amp; readiness validation, review moderation workflows (draft → review → live), soft archiving, and audit trails.",
+      "Hardened production security and discoverability with HttpOnly rotating JWT sessions, <b>Argon2</b> hashing, CSRF tokens, stealth /admin edge isolation, per-request <b>CSP nonces</b>, Zod validation, and SSR SEO metadata with JSON-LD.",
+    ],
+  },
+  {
+    org: "Savrig - Digital Product Studio (savrig.vercel.app)",
+    href: "https://savrig.vercel.app",
     location: "Jaipur, India",
     role: "Independent Full Stack Developer",
-    date: "2026 - Present",
+    date: "2026 – Present",
     bullets: [
       "Delivering <b>custom web applications, SaaS tools, and business automation solutions</b> for SMB clients—owning product planning, development, deployment, and maintenance end-to-end.",
       "Built client-facing Next.js applications with SEO optimization, lead-capture flows, and server-side data sync, leveraging modern workflows to accelerate delivery timelines vs traditional cycles.",
@@ -136,13 +160,13 @@ const technicalProjects = [
 ];
 
 const skills = [
-  { label: "Frontend", value: "React, Next.js, Vite, TailwindCSS, Redux Toolkit, Framer Motion, DnD Kit, React Router" },
-  { label: "Backend", value: "Node.js, Express.js, REST API Design, WebSockets, Rate Limiting, Input Validation" },
-  { label: "Database", value: "MongoDB, Mongoose (Schema Design, Indexing, Query Optimization, Aggregation)" },
-  { label: "Cloud & CI/CD", value: "AWS (EC2, S3), GitHub Actions, Vercel, Render, Railway, Docker" },
-  { label: "Security & Auth", value: "JWT, Role-Based Access Control (RBAC), Password Hashing (bcrypt), CAPTCHA Protection" },
-  { label: "Testing & Tools", value: "Jest, Cypress, Postman, Git, Electron, OpenAI API, Prompt Engineering" },
-  { label: "Languages", value: "JavaScript (ES6+), TypeScript, Python, C++" },
+  { label: "Frontend", value: "Next.js (App Router), React 19, TypeScript, Vite, TailwindCSS, Redux Toolkit, Framer Motion, DnD Kit" },
+  { label: "Backend", value: "Node.js, Express.js, REST API Design, NDJSON Streaming, Zod Validation, Redis Caching, Rate Limiting" },
+  { label: "Database", value: "MongoDB, Mongoose (Schema Design, ACID Transactions, Indexing, Aggregation), Redis" },
+  { label: "Security & Auth", value: "JWT (Access/Refresh Rotation), RBAC, Argon2 & bcrypt, CSRF, Per-Request CSP Nonces, Google OAuth, OTP Flows" },
+  { label: "AI & Tooling", value: "LLM Integration (OpenAI, Groq, OpenRouter, Gemini), Prompt Engineering, Node Test Runner, Jest, Postman, Git, Electron" },
+  { label: "Cloud & DevOps", value: "Linux VPS (Nginx, PM2), AWS (EC2, S3), Vercel, Render, GitHub Actions, Docker" },
+  { label: "Languages", value: "TypeScript, JavaScript (ES6+), Python, C++" },
 ];
 
 const achievements = [
@@ -173,8 +197,8 @@ const achievements = [
   },
 ];
 
-const sectionStyle = { marginBottom: "10px" };
-const entryStyle = { marginBottom: "9px" };
+const sectionStyle = { marginBottom: "9px" };
+const entryStyle = { marginBottom: "8px" };
 
 export default function ResumePortfolio() {
   return (
@@ -182,13 +206,64 @@ export default function ResumePortfolio() {
       className="resume-print-shell"
       style={{
         background: "#c8c3bc",
-        padding: "36px 0",
+        padding: "28px 0 36px",
         minHeight: "100vh",
         fontFamily: "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
       }}
     >
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+        .resume-org-link {
+          color: #0a0a0a;
+          text-decoration: none;
+        }
+
+        .resume-org-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+
+        .resume-toolbar {
+          width: min(210mm, calc(100% - 24px));
+          margin: 0 auto 14px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .resume-tool-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 7px 14px;
+          border-radius: 9999px;
+          font-size: 13px;
+          font-weight: 600;
+          border: 1px solid rgba(10, 10, 10, 0.16);
+          background: #fff;
+          color: #111;
+          text-decoration: none;
+          cursor: pointer;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+          transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .resume-tool-btn:hover {
+          background: #f5f5f5;
+          transform: translateY(-1px);
+        }
+
+        .resume-tool-btn-primary {
+          background: #111;
+          color: #fff;
+          border-color: #111;
+        }
+
+        .resume-tool-btn-primary:hover {
+          background: #27272a;
+        }
 
         @page {
           size: A4;
@@ -201,6 +276,10 @@ export default function ResumePortfolio() {
             background: #fff !important;
           }
 
+          .no-print {
+            display: none !important;
+          }
+
           .resume-print-shell {
             padding: 0 !important;
             background: #fff !important;
@@ -209,8 +288,25 @@ export default function ResumePortfolio() {
           .resume-sheet {
             box-shadow: none !important;
           }
+
+          .resume-org-link:hover {
+            text-decoration: none;
+          }
         }
       `}</style>
+
+      <div className="resume-toolbar no-print">
+        <Link to="/" className="resume-tool-btn">
+          ← Back to Portfolio
+        </Link>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="resume-tool-btn resume-tool-btn-primary"
+        >
+          Print / Save PDF
+        </button>
+      </div>
 
       <div
         className="resume-sheet"
@@ -219,11 +315,11 @@ export default function ResumePortfolio() {
           minHeight: "297mm",
           margin: "0 auto",
           background: "#fff",
-          padding: "40px 50px 48px",
+          padding: "36px 46px 42px",
           boxShadow: "0 10px 60px rgba(0,0,0,0.22)",
-          fontSize: "10.2pt",
+          fontSize: "9.8pt",
           color: "#111",
-          lineHeight: "1.44",
+          lineHeight: "1.42",
           WebkitFontSmoothing: "antialiased",
         }}
       >
@@ -250,7 +346,7 @@ export default function ResumePortfolio() {
               color: "#3a3a3a",
             }}
           >
-            Full Stack Engineer &nbsp;·&nbsp; Modern Web Applications &nbsp;·&nbsp; Scalable SaaS Systems
+            Full Stack Engineer &nbsp;·&nbsp; Next.js &amp; TypeScript Systems &nbsp;·&nbsp; AI &amp; Security Architecture
           </div>
           <div
             className="resume-contact"
@@ -295,11 +391,11 @@ export default function ResumePortfolio() {
         <section style={sectionStyle}>
           <SectionTitle>Professional Summary</SectionTitle>
           <RuleThin />
-          <p style={{ fontSize: "10pt", color: "#1a1a1a", lineHeight: "1.52", textAlign: "justify", margin: "4px 0" }}>
-            Full Stack Engineer specializing in building production-grade SaaS platforms, secure backend systems, and 
-            scalable web applications from concept to deployment. Experienced in architecting complete business workflows, 
-            designing modular APIs, implementing Role-Based Access Control (RBAC), and integrating complex payment gateways. 
-            Leveraging a background in mechanical engineering and systems thinking to architect resilient, high-performance software solutions.
+          <p style={{ fontSize: "9.8pt", color: "#1a1a1a", lineHeight: "1.48", textAlign: "justify", margin: "4px 0" }}>
+            Full Stack Engineer specializing in production-grade SaaS &amp; edtech platforms, security-hardened TypeScript backends,
+            and multi-provider AI workflows from architecture to Linux/cloud deployment. Experienced in designing modular APIs,
+            Role-Based Access Control (RBAC), payment/OTP systems, and high-craft Next.js interfaces backed by systems thinking
+            from a mechanical engineering foundation.
           </p>
         </section>
 
@@ -308,7 +404,7 @@ export default function ResumePortfolio() {
           <RuleThin />
           {professionalExperience.map((experience) => (
             <div key={experience.org} style={entryStyle}>
-              <EntryHead org={experience.org} location={experience.location} />
+              <EntryHead org={experience.org} href={experience.href} location={experience.location} />
               <EntryMeta role={experience.role} date={experience.date} />
               <Bullets items={experience.bullets} />
             </div>

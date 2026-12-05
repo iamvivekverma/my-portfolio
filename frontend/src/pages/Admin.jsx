@@ -126,6 +126,7 @@ function createEmptyProjectForm() {
     liveLink: "",
     githubLink: "",
     badge: "",
+    tint: "",
     pin: "",
     hasExistingPin: false,
     removeExistingPin: false,
@@ -146,6 +147,7 @@ function createProjectFormState(initial) {
     liveLink: initial.liveLink || "",
     githubLink: initial.githubLink || "",
     badge: initial.badge || "",
+    tint: initial.tint || "",
     pin: "",
     hasExistingPin: Boolean(initial.hasPin || initial.isLocked),
     removeExistingPin: false,
@@ -1027,6 +1029,7 @@ function ProjectForm({ onCreate, onUpdate, initial, isEditing, onCancelEdit, loa
       liveLink: form.liveLink.trim() || null,
       githubLink: form.githubLink.trim() || null,
       badge: form.badge.trim() || null,
+      tint: form.tint.trim() || null,
     };
 
     if (!data.title || !data.description) {
@@ -1093,6 +1096,7 @@ function ProjectForm({ onCreate, onUpdate, initial, isEditing, onCancelEdit, loa
         onChange={(value) => setForm({ ...form, technologies: value })}
       />
       <Input label="Badge (e.g., Open source, NDA - Confidential)" value={form.badge} onChange={(value) => setForm({ ...form, badge: value })} />
+      <Input label="Card Tint Hex (optional, e.g. #1d1d1f)" value={form.tint} onChange={(value) => setForm({ ...form, tint: value })} />
       <Input label="Live URL" value={form.liveLink} onChange={(value) => setForm({ ...form, liveLink: value })} />
       <Input label="GitHub URL" value={form.githubLink} onChange={(value) => setForm({ ...form, githubLink: value })} />
       {isEditing && form.hasExistingPin && !form.removeExistingPin && (
