@@ -322,13 +322,13 @@ export default function ResumePortfolio() {
         <Link to="/" className="resume-tool-btn">
           ← Back to Portfolio
         </Link>
-        <button
-          type="button"
-          onClick={() => window.print()}
+        <a
+          href="/Vivek_Kumar_Full_Stack_Developer.pdf"
+          download="Vivek_Kumar_Full_Stack_Developer.pdf"
           className="resume-tool-btn resume-tool-btn-primary"
         >
-          Print / Save PDF
-        </button>
+          Download PDF
+        </a>
       </div>
 
       <main className="sheet resume-sheet">
